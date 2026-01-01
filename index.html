@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Runpire Hair Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="runpire.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* ===============================
+   GLOBAL STYLES
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f8efe6;
+  color: #2b1b12;
+  scroll-behavior: smooth;
+}
+
+/* NAVIGATION */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 60px;
+  background: #e6d2bd;
+  position: sticky; 
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.nav-left img {
+  height: 32px;
+}
+
+.nav nav a {
+  margin-left: 25px;
+  text-decoration: none;
+  color: #2b1b12;
+  font-size: 14px;
+}
+
+
+
+/* HERO SECTION */
+.hero {
+  height: 80vh;
+  background: url('hero.png') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  padding: 0 80px;
+}
+
+.hero-text {
+  max-width: 500px;
+  color: #fff;
+}
+
+.hero-text h1 {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.hero-text p {
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+.hero-buttons button {
+  padding: 12px 25px;
+  border-radius: 25px;
+  border: none;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.primary {
+  background: #c58a4a;
+  color: #fff;
+}
+
+.secondary {
+  background: #fff;
+  color: #2b1b12;
+}
+
+/* FEATURES */
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 60px;
+  background: #f3e6d8;
+  text-align: center;
+}
+.icon a,i:hover{
+  cursor: pointer;
+  color: #c58a4a;
+  /* box-shadow: 0px 4px 7px #c58a4a; */
+}
+
+.feature span {
+  font-size: 30px;
+}
+
+.feature h4 {
+  margin-top: 10px;
+}
+
+.feature p {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* WHY US */
+.why {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 400px;
+}
+
+.why-image {
+  background: url("17.jpeg") center/cover no-repeat;
+}
+
+.why-text {
+  padding: 80px;
+  background: #e0c4a8;
+}
+
+.why-text button {
+  margin-top: 20px;
+  padding: 10px 25px;
+  border-radius: 20px;
+  border: none;
+  background: #2b1b12;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ABOUT SECTION */
+.about {
+  padding: 60px;
+  display: flex;
+  gap: 40px;
+  background: #f3e6d8;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.about img {
+  max-width: 400px;
+  border-radius: 15px;
+}
+
+.about-text {
+  max-width: 600px;
+}
+
+.about-text h2 {
+  margin-bottom: 15px;
+}
+
+.about-text p {
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+/* PROMO */
+.promo {
+  text-align: center;
+  padding: 60px;
+}
+
+.promo button {
+  margin-top: 15px;
+  padding: 12px 30px;
+  background: #c58a4a;
+  border: none;
+  color: #fff;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.gallery .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  justify-items: center;
+}
+
+.gallery .grid a {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
+}
+
+.gallery .grid a img {
+  width: 100%;
+  height: 250px; /* fixed height to make uniform */
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.gallery .grid a:hover img {
+  transform: scale(1.05);
+}
+/* Navigation link hover underline */
+.nav nav a {
+  position: relative;
+  text-decoration: none;
+  color: #2b1b12;
+  font-size: 14px;
+  margin-left: 25px;
+  padding-bottom: 5px;
+}
+
+.nav nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 0;
+  bottom: 0;
+  background-color: #c58a4a;
+  transition: width 0.3s ease;
+}
+
+.nav nav a:hover::after {
+  width: 100%;
+}
+
+
+/* FOOTER */
+footer {
+  padding: 20px;
+  text-align: center;
+  background: #2b1b12;
+  color: #fff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .nav {
+    padding: 15px 30px;
+  }
+  .hero {
+    padding: 0 40px;
+    height: 70vh;
+  }
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 40px;
+  }
+  .why {
+    grid-template-columns: 1fr;
+  }
+  .why-text {
+    padding: 50px;
+  }
+  .gallery .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  nav nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 0;
+  bottom: 0;
+  background-color: #c58a4a;
+  transition: width 0.3s ease;
+}
+
+.nav nav a:focus::after {
+  width: 100%;
+}
+}
+
+@media (max-width: 600px) {
+  .nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .nav nav {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .hero {
+    height: auto;
+    padding: 80px 20px;
+    text-align: center;
+  }
+  .hero-text h1 {
+    font-size: 28px;
+  }
+  .hero-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hero-buttons button {
+    width: 100%;
+  }
+  .features {
+    grid-template-columns: 1fr;
+    padding: 30px 20px;
+    gap: 25px;
+  }
+  .why-text {
+    padding: 30px 20px;
+    text-align: center;
+  }
+  .about {
+    flex-direction: column;
+    padding: 40px 20px;
+  }
+  .gallery .grid {
+    grid-template-columns: 1fr;
+  }
+  nav nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 0;
+  bottom: 0;
+  background-color: #c58a4a;
+  transition: width 0.3s ease;
+}
+
+.nav nav a:focus::after {
+  width: 100%;
+}
+}
+/* SCROLL GALLERY */
+.scroll-gallery {
+  padding: 60px 20px;
+  background: #f3e6d8;
+}
+
+.scroll-gallery h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.scroll-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+}
+
+.scroll-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background: #c58a4a;
+  border-radius: 10px;
+}
+
+.scroll-container a {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.scroll-container img {
+  width: 260px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scroll-container img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+/* SCROLL GALLERY WITH HOVER NAMES */
+.scroll-gallery {
+  padding: 60px 20px;
+  background: #f3e6d8;
+}
+
+.scroll-gallery h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.scroll-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+}
+
+.scroll-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background: #c58a4a;
+  border-radius: 10px;
+}
+
+.product-card {
+  position: relative;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.product-card img {
+  width: 260px;
+  height: 330px;
+  object-fit: cover;
+  border-radius: 18px;
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.08);
+}
+
+/* NAME OVERLAY */
+.product-name {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  text-align: center;
+  padding: 15px;
+}
+
+.product-card:hover .product-name {
+  opacity: 1;
+}
+
+/* MOBILE SUPPORT (tap to reveal) */
+@media (max-width: 600px) {
+  .product-name {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    align-items: flex-end;
+    padding-bottom: 20px;
+    font-size: 16px;
+  }
+
+  .product-card img {
+    width: 220px;
+    height: 280px;
+  }
+}
+
+
+/* Mobile optimization */
+@media (max-width: 600px) {
+  .scroll-container img {
+    width: 220px;
+    height: 280px;
+  }
+}
+/* SCROLL GALLERY */
+.scroll-gallery {
+  padding: 60px 20px;
+  background: #f3e6d8;
+}
+
+.scroll-gallery h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.scroll-container {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+}
+
+.scroll-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background: #c58a4a;
+  border-radius: 10px;
+}
+
+.product-card {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  text-decoration: none;
+  color: inherit;
+  width: 260px;
+}
+
+/* IMAGE BOX */
+.image-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.image-box img {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.08);
+}
+
+/* DESKTOP HOVER NAME */
+.product-name {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 18px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  text-align: center;
+  padding: 15px;
+}
+
+.product-card:hover .product-name {
+  opacity: 1;
+}
+
+/* MOBILE NAME (HIDDEN ON DESKTOP) */
+.mobile-name {
+  display: none;
+  margin-top: 10px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 16px;
+  color: #2b1b12;
+}
+
+/* MOBILE BEHAVIOR */
+@media (max-width: 600px) {
+  .product-card {
+    width: 220px;
+  }
+
+  .image-box img {
+    height: 280px;
+  }
+
+  .product-name {
+    display: none; /* disable hover overlay */
+  }
+
+  .mobile-name {
+    display: block; /* show text below image */
+  }
+}
+.about img {
+  width: 50%;
+  height: auto;
+  border-radius: 18px;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-left">
+    <img src="runpire.png" alt="Logo">
+    <span>Runpire Hub</span>
+  </div>
+  <nav>
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#why">Why Us</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#promo">Promo</a>
+    <a href="#contact">Contact</a>
+    <a href="#location">Location</a>
+    <a href="#reviews">Reviews</a>
+
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-text">
+    <h1>Reveal Your Hair’s True Beauty</h1>
+    <p>Premium oils, creams, and treatments crafted to nourish, strengthen, and protect every strand.</p>
+    <div class="hero-buttons">
+      <button class="primary" onclick="window.location='#gallery'">Shop Now</button>
+      <button class="secondary" onclick="window.location='#about'">Learn More</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <img src="1.jpeg" alt="Hair Products">
+  <div class="about-text">
+    <h2>About Runpire Hub</h2>
+    <p>Runpire Hub is Lagos' premier destination for hair care products, offering a wide range of oils, creams, and serums designed to nourish and protect all hair types. Our products are formulated with high-quality, safe ingredients to ensure healthy, beautiful hair.</p>
+    <p>With years of expertise in the beauty industry, we aim to empower individuals to embrace their natural hair and achieve their desired hair goals effortlessly.</p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="feature">
+    <span>🌿</span>
+    <h4>Hair Growth Oil</h4>
+    <p>Stimulates growth and strengthens roots.</p>
+  </div>
+  <div class="feature">
+    <span>💧</span>
+    <h4>Moisture Cream</h4>
+    <p>Deep hydration without grease.</p>
+  </div>
+  <div class="feature">
+    <span>✨</span>
+    <h4>Shine Serum</h4>
+    <p>Instant glow and smooth finish.</p>
+  </div>
+  <div class="feature">
+    <span>🛡️</span>
+    <h4>Scalp Treatment</h4>
+    <p>Protects and refreshes the scalp.</p>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="why-image"></div>
+  <div class="why-text">
+    <h2>Why Choose Runpire?</h2>
+    <p>Our products are carefully formulated using high-quality, hair-safe ingredients designed for all hair types. Experience luxurious hair care and visible results.</p>
+    <button onclick="window.location='#gallery'">Explore Products</button>
+  </div>
+</section>
+
+<!-- PROMO / CONTACT -->
+<section class="promo" id="promo">
+  <h3>Available Daily</h3>
+  <p>Orders processed from <strong>10am – 8pm</strong></p>
+  <button onclick="window.open('https://wa.me/2348033752743?text=Hi! I would like to order your products.')">Order via WhatsApp</button>
+</section>
+
+<!-- GALLERY -->
+<!-- GALLERY -->
+<section class="scroll-gallery" id="gallery">
+  <h2>Our Best Sellers</h2>
+
+  <div class="scroll-container">
+
+    <a class="product-card"
+       href="https://wa.me/2348033752743?text=Hi! I want Hair mask"
+       target="_blank">
+      <img src="1.jpeg" alt="Runpire Hair Growth Oil">
+      <div class="product-name">Hair mask</div>
+        <p class="mobile-name">Hair mask</p>
+    </a>
+
+    <a class="product-card"
+       href="https://wa.me/2348033752743?text=Hi! I want Foisten lace tint spray"
+       target="_blank">
+      <img src="2.jpeg" alt="Runpire Moisture Cream">
+      <div class="product-name">Foisten lace tint spray</div>
+        <p class="mobile-name">Foisten lace tint spray</p>
+    </a>
+
+    <a class="product-card"
+       href="https://wa.me/2348033752743?text=Hi! I want the Auntie Jackie's Curl la la"
+       target="_blank">
+      <img src="3.jpeg" alt="Runpire Auntie Jackie curl la la">
+      <div class="product-name">Auntie Jackie's Curl la la</div>
+        <p class="mobile-name">Auntie Jackie's Curl la la</p>
+    </a>
+
+    <a class="product-card"
+       href="https://wa.me/2348033752743?text=Hi! I want the Subaru dye"
+       target="_blank">
+      <img src="4.jpeg" alt="Runpire Subaru dye">
+      <div class="product-name">Subaru dye</div>
+        <p class="mobile-name">Subaru dye</p>
+    </a>
+
+    <a class="product-card"
+       href="https://wa.me/2348033752743?text=Hi! I want the Hawaiian silky 14 in 1"
+       target="_blank">
+      <img src="5.jpeg" alt="Runpire Hawaiian silky 14 in 1">
+      <div class="product-name">Hawaiian silky 14 in 1</div>
+        <p class="mobile-name">Hawaiian silky 14 in 1</p>
+    </a>
+
+<a class="product-card"
+       href="https://wa.me/2348033752743?text=Hi! I want the Moulding gel"
+       target="_blank">
+      <img src="6.jpeg" alt="Runpire Moulding gel">
+      <div class="product-name">Moulding gel</div>
+      <p class="mobile-name">Moulding gel</p>
+    </a>
+
+    <a class="product-card"
+       href="https://wa.me/2348033752743?text=Hi! I want the 1kT foam mousse"
+       target="_blank">
+      <img src="7.jpeg" alt="Runpire 1kT foam mousse">
+      <div class="product-name">1kT foam mousse</div>
+      <div class="mobile-name">1kT foam mousse</div>
+    </a>
+
+    <a class="product-card"
+       href="https://wa.me/2348033752743?text=Hi! I want the Bonding glue"
+       target="_blank">
+      <img src="8.jpeg" alt="Runpire Bonding glue">
+      <div class="product-name">Bonding glue</div>
+      <p class="mobile-name">Bonding glue</p>
+    </a>
+
+    <a class="product-card"
+       href="https://wa.me/2348033752743?text=Hi! I want the Dexe Shampoo dye"
+       target="_blank">
+      <img src="9.jpeg" alt="Runpire Dexe shampoo dye">
+      <div class="product-name">Dexe Shampoo dye</div>
+      <p class="mobile-name">Dexe Shampoo dye</p>
+    </a>
+
+    <a class="product-card"
+       href="https://wa.me/2348033752743?text=Hi! I want the Hair wax"
+       target="_blank">
+      <img src="10.jpeg" alt="Runpire Hair wax">
+      <div class="product-name">Hair wax</div>
+      <p class="mobile-name">Hair wax</p>
+    </a>
+
+
+
+      <!-- Got 2 Be Wax -->
+    <a class="product-card"
+       href="https://wa.me/2348033752743?text=Hi! I want Got 2 Be Wax"
+       target="_blank">
+      <div class="image-box">
+        <img src="11.jpeg" alt="Got 2 Be Wax">
+        <div class="product-name">Got 2 Be Wax</div>
+      </div>
+      <p class="mobile-name">Got 2 Be Wax</p>
+    </a>
+
+    <!-- Keratin Milk Treatment -->
+    <a class="product-card"
+       href="https://wa.me/2348033752743?text=Hi! I want Keratin Milk Treatment"
+       target="_blank">
+      <div class="image-box">
+        <img src="13.jpeg" alt="Keratin Milk Treatment">
+        <div class="product-name">Keratin Milk Treatment</div>
+      </div>
+      <p class="mobile-name">Keratin Milk Treatment</p>
+    </a>
+
+    <!-- Loudias Hair Spray -->
+    <a class="product-card"
+       href="https://wa.me/2348033752743?text=Hi! I want Loudias Hair Spray"
+       target="_blank">
+      <div class="image-box">
+        <img src="14.jpeg" alt="Loudias Hair Spray">
+        <div class="product-name">Loudias Hair Spray</div>
+      </div>
+      <p class="mobile-name">Loudias Hair Spray</p>
+    </a>
+
+    <!-- Papaya Wax -->
+    <a class="product-card"
+       href="https://wa.me/2348033752743?text=Hi! I want Papaya Wax"
+       target="_blank">
+      <div class="image-box">
+        <img src="15.jpeg" alt="Papaya Wax">
+        <div class="product-name">Papaya Wax</div>
+      </div>
+      <p class="mobile-name">Papaya Wax</p>
+    </a>
+
+  </div>
+</section>
+
+
+
+<!-- FOOTER -->
+<footer style="background:#2b1b12; color:#fff; padding:60px 20px;">
+  <div style="display:flex; flex-wrap:wrap; gap:50px; justify-content:space-between; max-width:1200px; margin:0 auto;">
+
+    <!-- About / Logo -->
+    <div style="flex:1; min-width:250px;">
+      <img src="runpire.png" alt="Runpire Hub Logo" width="190px" style="  height:190px; margin-bottom:15px;">
+      <p>Runpire Hub – Premium hair care products crafted to nourish and protect all hair types. Available across Lagos.</p>
+      
+      <!-- Social Media -->
+      <div  class="icons"style="margin-top:15px;" ondrag="toggleMenu()">
+        <a href="https://instagram.com/runpirehub" target="_blank" style="margin-right:10px; color:#fff; font-size:20px;"><i class="fab   fa-instagram" ></i></a>
+        <a href="https://facebook.com/runpirehub" target="_blank" style="margin-right:10px; color:#fff; font-size:20px;"><i class="fab   fa-facebook-f" ></i></a>
+        <a href="https://tiktok.com/runpirehub" target="_blank" style="color:#fff; font-size:20px;"><i class="fab   fa-tiktok" ></i></a>
+      </div>
+    </div>
+
+    <!-- Location Map -->
+    <div style="flex:1; min-width:250px;" id="location">
+      <h3 style="margin-bottom:15px;">Find Us</h3>
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.19!2d3.312557!3d6.466667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b8b2f31200001%3A0x9c9f9f9f9f9f9f9f!2sTrade%20Fair%20Complex%2C%20Lagos!5e0!3m2!1sen!2sng!4v1735320000000!5m2!1sen!2sng" 
+        width="100%" height="200" style="border:0; border-radius:12px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+    <!-- Reviews / Testimonials -->
+    <div style="flex:1; min-width:250px;" id="reviews">
+      <h3 style="margin-bottom:15px;">What Our Customers Say</h3>
+      <div style="margin-bottom:15px; background:#3b2920; padding:15px; border-radius:10px;">
+        <p>"The hair growth oil changed my hair completely! My hair feels stronger and healthier." <br><strong>- Ada N.</strong></p>
+      </div>
+      <div style="margin-bottom:15px; background:#3b2920; padding:15px; border-radius:10px;">
+        <p>"I love the moisture cream. It’s non-greasy and keeps my hair soft all day." <br><strong>- Funke O.</strong></p>
+      </div>
+      <div style="background:#3b2920; padding:15px; border-radius:10px;">
+        <p>"Fast delivery and excellent customer service. Highly recommend Runpire Hub!" <br><strong>- Chidera M.</strong></p>
+      </div>
+    </div>
+
+  </div>
+
+  <p style="text-align:center; margin-top:40px;">© 2025 Runpire Hub | All Rights Reserved</p>
+</footer>
+
+
+<script>
+  // Smooth scrolling for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
